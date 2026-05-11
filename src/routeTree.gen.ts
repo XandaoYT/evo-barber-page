@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as CortesRouteImport } from './routes/cortes'
+import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as AgendamentoRouteImport } from './routes/agendamento'
 import { Route as IndexRouteImport } from './routes/index'
 
 const CortesRoute = CortesRouteImport.update({
   id: '/cortes',
   path: '/cortes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgendamentoRoute = AgendamentoRouteImport.update({
@@ -32,30 +38,34 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agendamento': typeof AgendamentoRoute
+  '/contato': typeof ContatoRoute
   '/cortes': typeof CortesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agendamento': typeof AgendamentoRoute
+  '/contato': typeof ContatoRoute
   '/cortes': typeof CortesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agendamento': typeof AgendamentoRoute
+  '/contato': typeof ContatoRoute
   '/cortes': typeof CortesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/agendamento' | '/cortes'
+  fullPaths: '/' | '/agendamento' | '/contato' | '/cortes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/agendamento' | '/cortes'
-  id: '__root__' | '/' | '/agendamento' | '/cortes'
+  to: '/' | '/agendamento' | '/contato' | '/cortes'
+  id: '__root__' | '/' | '/agendamento' | '/contato' | '/cortes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgendamentoRoute: typeof AgendamentoRoute
+  ContatoRoute: typeof ContatoRoute
   CortesRoute: typeof CortesRoute
 }
 
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/cortes'
       fullPath: '/cortes'
       preLoaderRoute: typeof CortesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agendamento': {
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgendamentoRoute: AgendamentoRoute,
+  ContatoRoute: ContatoRoute,
   CortesRoute: CortesRoute,
 }
 export const routeTree = rootRouteImport
