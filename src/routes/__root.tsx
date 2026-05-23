@@ -75,11 +75,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "NOIR Barbearia — Estilo, presença e experiência premium" },
       { name: "description", content: "Barbearia premium para o homem moderno. Cortes, barba e atendimento de alto nível. Agende seu horário." },
       { name: "author", content: "NOIR Barbearia" },
-      { property: "og:title", content: "NOIR Barbearia — Mais que um corte, uma experiência" },
-      { property: "og:description", content: "Cortes modernos, navalhado, barba e atendimento premium. Agende seu horário agora." },
+      { property: "og:title", content: "NOIR Barbearia — Estilo, presença e experiência premium" },
+      { property: "og:description", content: "Barbearia premium para o homem moderno. Cortes, barba e atendimento de alto nível. Agende seu horário." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "NOIR Barbearia — Estilo, presença e experiência premium" },
+      { name: "twitter:description", content: "Barbearia premium para o homem moderno. Cortes, barba e atendimento de alto nível. Agende seu horário." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/db033ef7-39ef-49d5-9b6a-6c2a4352d1f1/id-preview-2859b3a3--7a7fa848-07d6-45a4-ba6e-67be5de76f03.lovable.app-1778509313767.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/db033ef7-39ef-49d5-9b6a-6c2a4352d1f1/id-preview-2859b3a3--7a7fa848-07d6-45a4-ba6e-67be5de76f03.lovable.app-1778509313767.png" },
     ],
     links: [
       {
